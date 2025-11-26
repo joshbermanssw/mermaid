@@ -115,3 +115,7 @@ Mermaid-Downloader/
 - Higher quality downloads are generated with 2x scaling
 - All diagrams are rendered with a white background for clean downloads
 - Libraries are dynamically imported to avoid SSR issues
+
+## Notes 
+
+Vibed up 👽
