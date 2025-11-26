@@ -1,0 +1,148 @@
+flowchart LR
+
+
+
+%% === Data Sources ===
+
+subgraph DS[Data Sources]
+
+    SQL[SQL Server]
+
+    BC[Business Central]
+
+    CSV[Text files CSV]
+
+    XLS[Excel Documents]
+
+end
+
+
+
+%% === Microsoft Fabric ===
+
+subgraph MF[Microsoft Fabric]
+
+
+
+    %% --- Bronze Layer ---
+
+    subgraph Bronze[Bronze Layer - Raw Data]
+
+        INJ[Data Ingestion]
+
+        RAW[Raw Data]
+
+        RAWT[Fabric Lakehouse - Raw Tables]
+
+        OneLakeB[OneLake Storage]
+
+        DL2B[Data Lake Gen2]
+
+    end
+
+
+
+    %% --- Silver Layer ---
+
+    subgraph Silver[Silver Layer - Cleaned]
+
+        CLEANSING[Data Transformation & Cleansing]
+
+        TDATA[Transformed Data]
+
+        CURATED[Fabric Lakehouse - Curated Tables]
+
+        OneLakeS[OneLake Storage]
+
+        DL2S[Data Lake Gen2]
+
+    end
+
+
+
+    %% --- Gold Layer ---
+
+    subgraph Gold[Gold Layer - Reporting]
+
+        DM[Data Mart Creation]
+
+        AGG[Aggregated Data]
+
+        SEM[Warehouse - Semantic Tables]
+
+        OneLakeG[OneLake Storage]
+
+        DL2G[Data Lake Gen2]
+
+        SEMMODEL[Power BI Semantic Model]
+
+    end
+
+
+
+end
+
+
+
+%% === Power BI Reporting ===
+
+subgraph PBI[Power BI Reporting]
+
+    REPORTS[Power BI Reports & Dashboards]
+
+    USERS[End Users]
+
+end
+
+
+
+%% === Connections ===
+
+
+
+%% Data sources → Bronze
+
+SQL --> INJ
+
+BC --> INJ
+
+CSV --> INJ
+
+XLS --> INJ
+
+
+
+INJ --> RAW
+
+RAW --> RAWT
+
+RAWT --> OneLakeB --> DL2B
+
+
+
+%% Bronze → Silver
+
+RAWT --> CLEANSING
+
+CLEANSING --> TDATA --> CURATED
+
+CURATED --> OneLakeS --> DL2S
+
+
+
+%% Silver → Gold
+
+CURATED --> DM
+
+DM --> AGG --> SEM
+
+SEM --> OneLakeG --> DL2G
+
+SEM --> SEMMODEL
+
+
+
+%% Power BI Line
+
+SEMMODEL --> REPORTS --> USERS
+
